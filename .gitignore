@@ -1,0 +1,213 @@
+# =============================================================
+# .gitignore — PixelMart
+# =============================================================
+# Project Analysis:
+#   - Monorepo: /backend (Node.js + Express + MongoDB)
+#               /frontend (React 18 + Vite + TailwindCSS)
+#
+#   Backend Dependencies (via package.json):
+#     bcryptjs, cloudinary, cors, dotenv, express,
+#     express-async-errors, jsonwebtoken, mongoose,
+#     multer, nodemailer, stripe
+#   Backend Dev:
+#     nodemon
+#
+#   Frontend Dependencies:
+#     react, react-dom, react-router-dom, react-hot-toast,
+#     react-icons, lucide-react, recharts
+#   Frontend Dev:
+#     vite, @vitejs/plugin-react, tailwindcss,
+#     postcss, autoprefixer
+#
+#   Key config files found:
+#     backend/config/cloudinary.js  — Cloudinary credentials
+#     backend/config/db.js          — MongoDB connection string
+#     backend/utils/sendEmail.js    — Nodemailer / SMTP config
+#     backend/utils/generateToken.js — JWT secret
+#     backend/.env                  — All secrets (MUST be ignored)
+# =============================================================
+
+
+# ─────────────────────────────────────────────
+# 1. DEPENDENCIES
+# ─────────────────────────────────────────────
+# Both /backend and /frontend have their own node_modules.
+# Neither should ever be committed to git.
+node_modules/
+**/node_modules/
+
+# Yarn / PnP
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+
+# ─────────────────────────────────────────────
+# 2. ENVIRONMENT & SECRETS
+# ─────────────────────────────────────────────
+# backend/.env holds: MONGO_URI, JWT_SECRET, CLOUDINARY_*,
+# STRIPE_SECRET_KEY, SMTP_* (Nodemailer), PORT, etc.
+# NEVER commit these.
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.test
+.env.*.local
+backend/.env
+frontend/.env
+
+
+# ─────────────────────────────────────────────
+# 3. BUILD / OUTPUT ARTIFACTS
+# ─────────────────────────────────────────────
+# Vite compiles the React app into /frontend/dist.
+# This folder should not be tracked — it is generated.
+dist/
+build/
+frontend/dist/
+frontend/build/
+
+# Vite internal cache
+.vite/
+**/.vite/
+
+
+# ─────────────────────────────────────────────
+# 4. LOGS
+# ─────────────────────────────────────────────
+# /frontend/error.log and /frontend/error_cmd.log found
+# in the project. All logs should be excluded.
+logs/
+*.log
+error.log
+error_cmd.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+
+# ─────────────────────────────────────────────
+# 5. PACKAGE MANAGER LOCK FILES
+# ─────────────────────────────────────────────
+# Lock files differ per developer environment and
+# often cause unnecessary merge conflicts.
+# Commit them if your team agrees on a single package manager.
+# package-lock.json   # Uncomment to track (npm)
+# yarn.lock           # Uncomment to track (yarn)
+pnpm-lock.yaml
+
+
+# ─────────────────────────────────────────────
+# 6. MULTER — FILE UPLOADS
+# ─────────────────────────────────────────────
+# multer is used for local file uploads before Cloudinary.
+# temp upload directories should never be committed.
+uploads/
+backend/uploads/
+tmp/
+temp/
+
+
+# ─────────────────────────────────────────────
+# 7. TYPESCRIPT / BUILD INFO
+# ─────────────────────────────────────────────
+*.tsbuildinfo
+*.d.ts.map
+
+
+# ─────────────────────────────────────────────
+# 8. TESTING & COVERAGE
+# ─────────────────────────────────────────────
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+*.test.js.map
+
+
+# ─────────────────────────────────────────────
+# 9. OPERATING SYSTEM FILES
+# ─────────────────────────────────────────────
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+
+# ─────────────────────────────────────────────
+# 10. EDITOR & IDE FILES
+# ─────────────────────────────────────────────
+# VS Code workspace config (optional to share .vscode/settings.json)
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# JetBrains IDEs (WebStorm, IntelliJ)
+.idea/
+*.iml
+
+# Vim / Neovim
+*.swp
+*.swo
+*.sw?
+Session.vim
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+
+
+# ─────────────────────────────────────────────
+# 11. TAILWINDCSS / POSTCSS
+# ─────────────────────────────────────────────
+# Tailwind generates CSS at build time. The generated
+# output is inside /dist and already covered above.
+# No extra entries needed, but cache dirs should be ignored.
+.cache/
+.postcss-cache/
+
+
+# ─────────────────────────────────────────────
+# 12. VITE-SPECIFIC
+# ─────────────────────────────────────────────
+# Vite caches assets and chunks during dev mode.
+frontend/.vite/
+**/.vite-cache/
+
+
+# ─────────────────────────────────────────────
+# 13. OPTIONAL / DEPLOYMENT
+# ─────────────────────────────────────────────
+# If using PM2 for production process management
+.pm2/
+ecosystem.config.js
+
+# If using Docker
+.dockerignore
+docker-compose.override.yml
+
+# Vercel / Netlify deploy output
+.vercel/
+.netlify/

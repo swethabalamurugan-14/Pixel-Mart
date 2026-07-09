@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:      #07070f;
+    --bg2:     #0d0d1a;
+    --bg3:     #111124;
+    --border:  rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.13);
+    --p1:      #8b5cf6;
+    --a1:      #06b6d4;
+    --text:    #f1f5f9;
+    --text2:   #94a3b8;
+    --text3:   #475569;
+    --green:   #10b981;
+    --amber:   #f59e0b;
+    --red:     #ef4444;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #2d2d4e; border-radius: 3px; }
+
+  a { text-decoration: none; color: inherit; }
+  button, input, select, textarea { font-family: inherit; outline: none; }
+}
+
+@layer components {
+  /* ── Gradient text ── */
+  .grad-text {
+    background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Glass surfaces ── */
+  .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+  }
+  .glass2 {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border2);
+  }
+
+  /* ── Primary button ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white
+           relative overflow-hidden transition-all duration-200;
+    background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  }
+  .btn-primary::after {
+    content: '';
+    @apply absolute inset-0 transition-all duration-200;
+    background: rgba(255,255,255,0);
+  }
+  .btn-primary:hover::after { background: rgba(255,255,255,0.12); }
+  .btn-primary:hover {
+    @apply -translate-y-0.5;
+    box-shadow: 0 8px 30px rgba(139,92,246,0.5);
+  }
+
+  /* ── Outline button ── */
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold
+           border transition-all duration-200;
+    border-color: var(--border2);
+    color: var(--text2);
+    background: transparent;
+  }
+  .btn-outline:hover {
+    border-color: var(--p1);
+    color: var(--text);
+    background: rgba(139,92,246,0.1);
+  }
+
+  /* ── Section wrapper ── */
+  .page-section {
+    @apply py-20;
+  }
+
+  /* ── Card base ── */
+  .card-base {
+    @apply rounded-2xl border transition-all duration-300;
+    background: var(--bg3);
+    border-color: var(--border);
+  }
+  .card-base:hover {
+    border-color: rgba(139,92,246,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(139,92,246,0.18);
+    transform: translateY(-5px);
+  }
+
+  /* ── Page fade-in ── */
+  .page-enter {
+    animation: fadeUp 0.5s ease forwards;
+  }
+}
+
+@layer utilities {
+  /* ── Mesh blobs ── */
+  .mesh-blob {
+    @apply absolute rounded-full pointer-events-none;
+    filter: blur(80px);
+    animation: mesh 12s ease infinite;
+  }
+
+  /* ── Dot pattern bg ── */
+  .dot-bg {
+    background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* ── Grid lines bg ── */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
+
+/* ── Keyframes ── */
+@keyframes mesh {
+  0%,100% { transform: translate(0, 0) scale(1); }
+  33%     { transform: translate(30px, -20px) scale(1.05); }
+  66%     { transform: translate(-20px, 25px) scale(0.97); }
+}
+@keyframes glowPulse {
+  0%,100% { opacity: 0.5; }
+  50%     { opacity: 1; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-14px); }
+}
+@keyframes floatB {
+  0%,100% { transform: translateY(0) rotate(2deg); }
+  50%     { transform: translateY(-10px) rotate(-2deg); }
+}
+@keyframes spinSlow {
+  from { transform: translate(-50%,-50%) rotate(0deg); }
+  to   { transform: translate(-50%,-50%) rotate(360deg); }
+}
+@keyframes spinSlowRev {
+  from { transform: translate(-50%,-50%) rotate(0deg); }
+  to   { transform: translate(-50%,-50%) rotate(-360deg); }
+}
+
+/* ── Float helpers ── */
+.animate-float  { animation: float  5s ease-in-out infinite; }
+.animate-floatB { animation: floatB 6s ease-in-out infinite; }
+.animate-floatC { animation: float  7s 0.5s ease-in-out infinite; }
+
+/* ── Orbital rings ── */
+.ring-orbit {
+  position: absolute; top: 50%; left: 50%;
+  border-radius: 50%; border: 1px solid rgba(139,92,246,0.15);
+  animation: spinSlow 30s linear infinite;
+}
+.ring-orbit::before {
+  content: '';
+  position: absolute; top: -4px; left: 50%;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #8b5cf6; transform: translateX(-50%);
+}
+.ring-orbit-rev {
+  position: absolute; top: 50%; left: 50%;
+  border-radius: 50%; border: 1px solid rgba(6,182,212,0.12);
+  animation: spinSlowRev 20s linear infinite;
+}
+
+/* ── Cart drawer ── */
+.cart-drawer {
+  position: fixed; right: 0; top: 0; bottom: 0;
+  width: 380px; max-width: 94vw;
+  background: var(--bg2);
+  border-left: 1px solid var(--border2);
+  z-index: 1500;
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cart-drawer.open { transform: translateX(0); }
+
+/* ── Asset card overlay ── */
+.asset-overlay {
+  position: absolute; inset: 0;
+  background: rgba(7,7,15,0.85);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  opacity: 0; transition: opacity 0.25s;
+}
+.asset-card-wrap:hover .asset-overlay { opacity: 1; }
+.asset-thumb-img { transition: transform 0.4s; }
+.asset-card-wrap:hover .asset-thumb-img { transform: scale(1.08); }
+
+/* ── Active nav link ── */
+.nav-link-active {
+  color: #f1f5f9 !important;
+}
+.nav-link-active::after { transform: scaleX(1) !important; }
+
+/* ── Wishlist heart animation ── */
+@keyframes heartPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+.wishlist-icon-active {
+  animation: heartPop 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
